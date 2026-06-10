@@ -1,59 +1,39 @@
-// Define the base URL and API key
-const BASE_URL = 'https://api.themoviedb.org/3';
-const API_KEY = import.meta.env.VITE_TMDB_API_KEY
+const BASE_URL = 'https://api.sampleapis.com/movies';
+const CATEGORY = 'animation';   // you can change to 'comedy', 'horror', etc.
 
-// Create a reusable option telling the server we want JSON
-const option = {
-    headers:{
-        accept: 'application/json',
-        Authorization: `Bearer ${API_KEY}`
-    }
-}
-
-// Create function to fetch trending movies
 export async function fetchTrending() {
-    const res = await fetch(
-        `${BASE_URL}/trending/movie/day?api_key=${API_KEY}&language=en-US`,
-        option
-    );
-    if(!res.ok) {
-        throw new Error('Failed to fetch trending movies');
-    }
-    return res.json();
+  const res = await fetch(`${BASE_URL}/${CATEGORY}`);
+  if (!res.ok) throw new Error('Failed to fetch movies');
+  const movies = await res.json();
+  // wrap in an object to match { results: [...] }
+  return { results: movies };
 }
 
-// Create function to search movies
 export async function searchMovies(query) {
-    const res = await fetch(
-        `${BASE_URL}/search/movie?api_key=${API_KEY}&language=en-US&query=${encodeURIComponent(query)}&page=1`,
-        option
-    );
-    if(!res.ok) {
-        throw new Error('Failed to search movies');
-    }
-    return res.json();
+  const res = await fetch(`${BASE_URL}/${CATEGORY}`);
+  if (!res.ok) throw new Error('Search failed');
+  const allMovies = await res.json();
+  const filtered = allMovies.filter((movie) =>
+    movie.title.toLowerCase().includes(query.toLowerCase())
+  );
+  return { results: filtered };
 }
 
-// Create function to get movies details
 export async function getMovieDetails(id) {
-    const res = await fetch(
-        `${BASE_URL}/movie/${id}?api_key=${API_KEY}&language=en-US`,
-        option
-    );
-    if(!res.ok) {
-        throw new Error('Failed to fetch movie details');
-    }
-    return res.json();
+  const res = await fetch(`${BASE_URL}/${CATEGORY}`);
+  if (!res.ok) throw new Error('Movie not found');
+  const allMovies = await res.json();
+  const movie = allMovies.find((m) => m.imdbId === id);
+  if (!movie) throw new Error('Movie not found');
+  return movie;
 }
 
-// Create function to get movie recommendations
 export async function getMovieRecommendations(id) {
-    const res = await fetch(
-        `${BASE_URL}/movie/${id}/recommendations?api_key=${API_KEY}&language=en-US&page=1`,
-        option
-    );
-    if(!res.ok) {
-        throw new Error('Failed to fetch movie recommendations');
-    }
-    return res.json();
+  const res = await fetch(`${BASE_URL}/${CATEGORY}`);
+  if (!res.ok) throw new Error('Failed to get recommendations');
+  const allMovies = await res.json();
+  // exclude the current movie, shuffle, take 8
+  const others = allMovies.filter((m) => m.imdbId !== id);
+  const shuffled = others.sort(() => 0.5 - Math.random());
+  return { results: shuffled.slice(0, 8) };
 }

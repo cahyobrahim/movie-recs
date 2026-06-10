@@ -1,0 +1,31 @@
+.movie-card {
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+.movie-card:hover {
+  transform: scale(1.03);
+}
+.movie-card img {
+  width: 100%;
+  display: block;
+}
+.no-poster {
+  height: 270px;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+}
+.card-info {
+  padding: 0.5rem;
+}
+.card-info h3 {
+  font-size: 1rem;
+  margin: 0;
+}

@@ -1,0 +1,27 @@
+.details {
+  padding: 2rem;
+}
+.detail-content {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.poster {
+  width: 250px;
+  border-radius: 8px;
+}
+.info {
+  flex: 1;
+}
+.recommendations {
+  margin-top: 2rem;
+}
+.recommendations h2 {
+  margin-bottom: 1rem;
+}
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
